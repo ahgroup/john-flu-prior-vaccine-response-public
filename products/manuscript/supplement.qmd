@@ -1,7 +1,9 @@
 ---
 title: "Supplementary Materials: Associations between prior influenza vaccine type and subsequent vaccine-induced antibody responses"
 author: " "
-format: docx
+format: 
+  docx:
+    number-sections: true
 bibliography: ../../products/manuscript/john-immune-priming-supplement.bib
 csl: ../../products/manuscript/ieee.csl
 nocite: "@*"
@@ -53,20 +55,20 @@ We conducted all analyses in R version 4.6.2 (2026-10-29 ucrt) [@rcoreteam2025a]
 
 ## Vaccine formulations and assay strains
 
-The influenza vaccine products included in the analysis varied in manufacturer, formulation type, approved age range, production method, and route of administration. These characteristics are summarized in @tbl-vaccine-types.
+The influenza vaccine products included in the analysis varied in manufacturer, formulation type, approved age range, production method, and route of administration. These characteristics are summarized in @tbl-vaccine-formulations.
 
 ```{r}
-#| label: tbl-vaccine-types
+#| label: tbl-vaccine-formulations
 
 readRDS(here::here("results/tables/descriptive/vaccine-formulations.rds")) |>
   fontsize(size = 10, part = "all") |>
   fit_flextable_to_page()
 ```
 
-The homologous egg-based HAI assay strains varied by influenza season. For each season, HAI assays were performed against the corresponding H1N1, H3N2, B-Yamagata, and B-Victoria vaccine strains used in the analysis (@tbl-homologous-strain).
+The homologous egg-based HAI assay strains varied by influenza season. For each season, HAI assays were performed against the corresponding H1N1, H3N2, B-Yamagata, and B-Victoria vaccine strains used in the analysis (@tbl-homologous-strains).
 
 ```{r}
-#| label: tbl-homologous-strain
+#| label: tbl-homologous-strains
 
 readRDS(here::here("results/tables/descriptive/homologous-strains.rds")) |>
   fontsize(size = 8, part = "all") |>
@@ -184,7 +186,8 @@ We fit multivariable linear regression models separately for each current-season
 
 Study was included when observations from both FluVac and URIV were available. Vaccine strain and strain change were considered according to their variation and estimability within each model. When both were eligible for inclusion but could not be estimated jointly, strain change was retained. The additional covariates included in the overall and subtype-specific models are summarized in @tbl-model-terms-overall and @tbl-model-terms-subtype, respectively. 
 
-Each model was fitted separately to the 40 imputed datasets. To account for within-participant correlation arising from repeated observations (described below), participant-clustered robust variance estimates were calculated for each fitted model. Regression coefficients and their corresponding variances were combined using Rubin's rules. The Benjamini-Hochberg false discovery rate adjustment was applied across all prior-season vaccine comparisons separately for the overall and subtype-specific analyses. For the subtype-specific analyses, comparisons across all current-season vaccines and influenza subtypes were included in the same adjustment. Both unadjusted and adjusted p-values are reported in @tbl-regression-FZSD-overall through @tbl-regression-FZSD-bvic, alongside 95% confidence intervals without multiplicity adjustment.
+Each model was fitted separately to the 40 imputed datasets. To account for within-participant correlation arising from repeated observations (described below), participant-clustered robust variance estimates were calculated for each fitted model. Regression coefficients and their corresponding variances were combined using Rubin's rules. The Benjamini-Hochberg false discovery rate adjustment was applied across all prior-season vaccine comparisons separately for the overall and subtype-specific analyses. For the subtype-specific analyses, comparisons across all current-season vaccines and influenza subtypes were included in the same adjustment. Both unadjusted and adjusted p-values are reported in @tbl-regression-primary-fzsd-overall through
+@tbl-regression-primary-fa-bvic, alongside 95% confidence intervals without multiplicity adjustment.
 
 ```{r}
 #| label: tbl-model-terms-overall
@@ -238,10 +241,10 @@ readRDS(here::here("results/tables/descriptive/demographics.rds")) |>
 
 ## Eligible vaccination pairs
 
-@tbl-n-obs summarizes the number of eligible observations for each combination of prior- and current-season vaccine types. Each observation represents a current-season vaccination with a documented vaccine type from the preceding season. Rows indicate the prior-season vaccine and columns indicate the current-season vaccine. Participants could contribute multiple observations if they had more than one eligible pair of consecutive vaccination seasons.
+@tbl-n-obs-all summarizes the number of eligible observations for each combination of prior- and current-season vaccine types. Each observation represents a current-season vaccination with a documented vaccine type from the preceding season. Rows indicate the prior-season vaccine and columns indicate the current-season vaccine. Participants could contribute multiple observations if they had more than one eligible pair of consecutive vaccination seasons.
 
 ```{r}
-#| label: tbl-n-obs
+#| label: tbl-n-obs-all
 
 readRDS(here::here("results/tables/descriptive/eligible-observations/all/eligible-observations-all.rds")) |>
   fontsize(size = 8, part = "all") |>
@@ -338,10 +341,10 @@ readRDS(here::here("results/tables/descriptive/eligible-observations/by-subtype/
 
 ## Descriptive antibody responses
 
-We first examined immune responses by current-season vaccine type without accounting for prior vaccine history. Pre-vaccination titer, post-vaccination titer, and fold-change responses are shown by current-season vaccine and influenza subtype (@fig-current). Columns denote influenza subtype, rows denote the outcome measure, and the x-axis within each column denotes the current-season vaccine type. Observations are colored by age group ($< 65$, $\ge 65$, or unknown) and shaped by study (FluVac or URIV). Black diamonds and vertical lines denote the median and interquartile range (IQR), respectively. The fold-change axis is truncated at 0.25 for visual clarity; observations below this threshold are excluded from the figure but described in @tbl-fc-small-h1n1 - @tbl-fc-small-bvic. Censored observations are shown at their recorded value (1:5, half the limit of detection), and fold-change was calculated using the recorded value.
+We first examined immune responses by current-season vaccine type without accounting for prior vaccine history. Pre-vaccination titer, post-vaccination titer, and fold-change responses are shown by current-season vaccine and influenza subtype (@fig-current-vaccine). Columns denote influenza subtype, rows denote the outcome measure, and the x-axis within each column denotes the current-season vaccine type. Observations are colored by age group ($< 65$, $\ge 65$, or unknown) and shaped by study (FluVac or URIV). Black diamonds and vertical lines denote the median and interquartile range (IQR), respectively. The fold-change axis is truncated at 0.25 for visual clarity; observations below this threshold are excluded from the figure but described in @tbl-fc-small-h1n1 - @tbl-fc-small-bvic. Censored observations are shown at their recorded value (1:5, half the limit of detection), and fold-change was calculated using the recorded value.
 
 ```{r}
-#| label: fig-current
+#| label: fig-current-vaccine
 
 knitr::include_graphics(
 	here::here("results/figures/descriptive/current-vaccine/plot-current.png")
@@ -481,14 +484,14 @@ knitr::include_graphics(
 
 To further characterize variation in observed HAI responses across study sites, we generated descriptive plots of pre-vaccination titers, post-vaccination titers, and fold-change responses by prior- and current-season vaccine type, influenza subtype, and study site. These plots use recorded HAI titers, with measurements below the assay limit of detection represented by their recorded value of 1:5. Fold-change was calculated using the recorded values. These plots are not included in the supplement but are available in the public GitHub repository, along with the code used to generate them.
 
-## Extended Regression Results
+# Extended Regression Results
 
-### Primary overall models
+## Primary overall models
 
-Full coefficient estimates from the overall multivariable regression models are presented in @tbl-regression-FZSD-overall - @tbl-regression-FA-overall, separately for each current-season vaccine type. Estimates and 95% confidence intervals were exponentiated for interpretation as adjusted fold-change ratios. The tables include coefficients for prior-season vaccine type and all additional covariates retained in each model. Benjamini-Hochberg-adjusted p-values are reported for prior-season vaccine comparisons.
+Full coefficient estimates from the overall multivariable regression models are presented in @tbl-regression-primary-fzsd-overall - @tbl-regression-primary-fa-overall, separately for each current-season vaccine type. Estimates and 95% confidence intervals were exponentiated for interpretation as adjusted fold-change ratios. The tables include coefficients for prior-season vaccine type and all additional covariates retained in each model. Benjamini-Hochberg-adjusted p-values are reported for prior-season vaccine comparisons.
 
 ```{r}
-#| label: tbl-regression-FZSD-overall
+#| label: tbl-regression-primary-fzsd-overall
 
 readRDS(here::here("results/tables/regression/primary/overall/regression-overall-Fluzone-SD.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -496,7 +499,7 @@ readRDS(here::here("results/tables/regression/primary/overall/regression-overall
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-overall
+#| label: tbl-regression-primary-fzhd-overall
 
 readRDS(here::here("results/tables/regression/primary/overall/regression-overall-Fluzone-HD.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -504,7 +507,7 @@ readRDS(here::here("results/tables/regression/primary/overall/regression-overall
 ```
 
 ```{r}
-#| label: tbl-regression-FM-overall
+#| label: tbl-regression-primary-fm-overall
 
 readRDS(here::here("results/tables/regression/primary/overall/regression-overall-FluMist.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -512,7 +515,7 @@ readRDS(here::here("results/tables/regression/primary/overall/regression-overall
 ```
 
 ```{r}
-#| label: tbl-regression-FV-overall
+#| label: tbl-regression-primary-fv-overall
 
 readRDS(here::here("results/tables/regression/primary/overall/regression-overall-Flucelvax.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -520,7 +523,7 @@ readRDS(here::here("results/tables/regression/primary/overall/regression-overall
 ```
 
 ```{r}
-#| label: tbl-regression-FB-overall
+#| label: tbl-regression-primary-fb-overall
 
 readRDS(here::here("results/tables/regression/primary/overall/regression-overall-FluBlok.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -528,19 +531,19 @@ readRDS(here::here("results/tables/regression/primary/overall/regression-overall
 ```
 
 ```{r}
-#| label: tbl-regression-FA-overall
+#| label: tbl-regression-primary-fa-overall
 
 readRDS(here::here("results/tables/regression/primary/overall/regression-overall-FLUAD.rds")) |>
   fontsize(size = 10, part = "all") |>
   fit_flextable_to_page()
 ```
 
-### Primary subtype-specific models
+## Primary subtype-specific models
 
-Full coefficient estimates from the subtype-specific regression models are presented in @tbl-regression-FZSD-H1N1 - @tbl-regression-FA-bvic, organized by influenza subtype and current-season vaccine type. These models were fitted separately within each influenza subtype, allowing associations with prior-season vaccine type to be examined without assuming common associations across subtypes. The tables include exponentiated coefficients, 95% confidence intervals, unadjusted p-values, and Benjamini-Hochberg-adjusted p-values for prior-season vaccine comparisons.
+Full coefficient estimates from the subtype-specific regression models are presented in @tbl-regression-primary-fzsd-h1n1 - @tbl-regression-primary-fa-bvic, organized by influenza subtype and current-season vaccine type. These models were fitted separately within each influenza subtype, allowing associations with prior-season vaccine type to be examined without assuming common associations across subtypes. The tables include exponentiated coefficients, 95% confidence intervals, unadjusted p-values, and Benjamini-Hochberg-adjusted p-values for prior-season vaccine comparisons.
 
 ```{r}
-#| label: tbl-regression-FZSD-H1N1
+#| label: tbl-regression-primary-fzsd-h1n1
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Fluzone-SD-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -548,7 +551,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-H1N1
+#| label: tbl-regression-primary-fzhd-h1n1
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Fluzone-HD-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -556,7 +559,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FB-H1N1
+#| label: tbl-regression-primary-fb-h1n1
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-FluBlok-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -564,7 +567,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-H3N2
+#| label: tbl-regression-primary-fzsd-h3n2
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Fluzone-SD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -572,7 +575,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-H3N2
+#| label: tbl-regression-primary-fzhd-h3n2
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Fluzone-HD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -580,7 +583,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FM-H3N2
+#| label: tbl-regression-primary-fm-h3n2
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-FluMist-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -588,7 +591,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FV-H3N2
+#| label: tbl-regression-primary-fv-h3n2
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Flucelvax-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -596,7 +599,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FB-H3N2
+#| label: tbl-regression-primary-fb-h3n2
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-FluBlok-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -604,7 +607,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FA-H3N2
+#| label: tbl-regression-primary-fa-h3n2
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-FLUAD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -612,7 +615,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-byam
+#| label: tbl-regression-primary-fzsd-byam
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Fluzone-SD-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -620,7 +623,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-byam
+#| label: tbl-regression-primary-fzhd-byam
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Fluzone-HD-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -628,7 +631,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FM-byam
+#| label: tbl-regression-primary-fm-byam
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-FluMist-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -636,7 +639,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FV-byam
+#| label: tbl-regression-primary-fv-byam
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Flucelvax-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -644,7 +647,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-bvic
+#| label: tbl-regression-primary-fzsd-bvic
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Fluzone-SD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -652,7 +655,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-bvic
+#| label: tbl-regression-primary-fzhd-bvic
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Fluzone-HD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -660,7 +663,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FM-bvic
+#| label: tbl-regression-primary-fm-bvic
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-FluMist-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -668,7 +671,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FV-bvic
+#| label: tbl-regression-primary-fv-bvic
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-Flucelvax-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -676,7 +679,7 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FB-bvic
+#| label: tbl-regression-primary-fb-bvic
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-FluBlok-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -684,30 +687,30 @@ readRDS(here::here("results/tables/regression/primary/subtype/regression-primary
 ```
 
 ```{r}
-#| label: tbl-regression-FA-bvic
+#| label: tbl-regression-primary-fa-bvic
 
 readRDS(here::here("results/tables/regression/primary/subtype/regression-primary-FLUAD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
   fit_flextable_to_page()
 ```
 
-## Sensitivity Analyses
+# Sensitivity Analyses
 
-### Fixed substitution for censored titers
+## Fixed substitution for censored titers
 
-We repeated the overall and subtype-specific regression analyses using the recorded HAI titers, with measurements below the assay limit of detection assigned a value of 1:5 rather than multiply imputed. The same eligibility criteria and covariate specifications were used as in the primary analyses. Overall and subtype-specific estimates were similar in magnitude and direction to those obtained using multiple imputation, with no material changes in the general pattern of associations. The corresponding regression figures (@fig-reg-fixed-lod-overall and @fig-reg-fixed-lod-subtype) and full coefficient estimates (@tbl-regression-FZSD-fixed-lod-overall - @tbl-regression-FA-bvic-fixed-lod) are provided below.
+We repeated the overall and subtype-specific regression analyses using the recorded HAI titers, with measurements below the assay limit of detection assigned a value of 1:5 rather than multiply imputed. The same eligibility criteria and covariate specifications were used as in the primary analyses. Overall and subtype-specific estimates were similar in magnitude and direction to those obtained using multiple imputation, with no material changes in the general pattern of associations. The corresponding regression figures (@fig-regression-fixed-lod-overall and @fig-regression-fixed-lod-subtype) and full coefficient estimates (@tbl-regression-fixed-lod-fzsd-overall - @tbl-regression-fixed-lod-fa-bvic) are provided below.
 
-#### Overall
+### Overall
 
 ```{r}
-#| label: fig-reg-fixed-lod-overall
+#| label: fig-regression-fixed-lod-overall
 knitr::include_graphics(
 	here::here("results/figures/regression/sensitivity/fixed-lod/plot-regression-fixed-lod-overall.png")
 )
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-fixed-lod-overall
+#| label: tbl-regression-fixed-lod-fzsd-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regression-fixed-lod-overall-Fluzone-SD.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -715,7 +718,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-fixed-lod-overall
+#| label: tbl-regression-fixed-lod-fzhd-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regression-fixed-lod-overall-Fluzone-HD.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -723,7 +726,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FM-fixed-lod-overall
+#| label: tbl-regression-fixed-lod-fm-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regression-fixed-lod-overall-FluMist.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -731,7 +734,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FV-fixed-lod-overall
+#| label: tbl-regression-fixed-lod-fv-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regression-fixed-lod-overall-Flucelvax.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -739,7 +742,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FB-fixed-lod-overall
+#| label: tbl-regression-fixed-lod-fb-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regression-fixed-lod-overall-FluBlok.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -747,24 +750,24 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FA-fixed-lod-overall
+#| label: tbl-regression-fixed-lod-fa-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/overall/regression-fixed-lod-overall-FLUAD.rds")) |>
   fontsize(size = 10, part = "all") |>
   fit_flextable_to_page()
 ```
 
-#### Subtype-specific
+### Subtype-specific
 
 ```{r}
-#| label: fig-reg-fixed-lod-subtype
+#| label: fig-regression-fixed-lod-subtype
 knitr::include_graphics(
 	here::here("results/figures/regression/sensitivity/fixed-lod/plot-regression-fixed-lod-subtype.png")
 )
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-H1N1-fixed-lod
+#| label: tbl-regression-fixed-lod-fzsd-h1n1
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Fluzone-SD-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -772,7 +775,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-H1N1-fixed-lod
+#| label: tbl-regression-fixed-lod-fzhd-h1n1
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Fluzone-HD-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -780,7 +783,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FB-H1N1-fixed-lod
+#| label: tbl-regression-fixed-lod-fb-h1n1
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-FluBlok-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -788,7 +791,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-H3N2-fixed-lod
+#| label: tbl-regression-fixed-lod-fzsd-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Fluzone-SD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -796,7 +799,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-H3N2-fixed-lod
+#| label: tbl-regression-fixed-lod-fzhd-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Fluzone-HD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -804,7 +807,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FM-H3N2-fixed-lod
+#| label: tbl-regression-fixed-lod-fm-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-FluMist-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -812,7 +815,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FV-H3N2-fixed-lod
+#| label: tbl-regression-fixed-lod-fv-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Flucelvax-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -820,7 +823,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FB-H3N2-fixed-lod
+#| label: tbl-regression-fixed-lod-fb-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-FluBlok-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -828,7 +831,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FA-H3N2-fixed-lod
+#| label: tbl-regression-fixed-lod-fa-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-FLUAD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -836,7 +839,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-byam-fixed-lod
+#| label: tbl-regression-fixed-lod-fzsd-byam
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Fluzone-SD-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -844,7 +847,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-byam-fixed-lod
+#| label: tbl-regression-fixed-lod-fzhd-byam
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Fluzone-HD-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -852,7 +855,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FM-byam-fixed-lod
+#| label: tbl-regression-fixed-lod-fm-byam
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-FluMist-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -860,7 +863,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FV-byam-fixed-lod
+#| label: tbl-regression-fixed-lod-fv-byam
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Flucelvax-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -868,7 +871,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-bvic-fixed-lod
+#| label: tbl-regression-fixed-lod-fzsd-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Fluzone-SD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -876,7 +879,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-bvic-fixed-lod
+#| label: tbl-regression-fixed-lod-fzhd-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Fluzone-HD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -884,7 +887,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FM-bvic-fixed-lod
+#| label: tbl-regression-fixed-lod-fm-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-FluMist-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -892,7 +895,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FV-bvic-fixed-lod
+#| label: tbl-regression-fixed-lod-fv-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-Flucelvax-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -900,7 +903,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FB-bvic-fixed-lod
+#| label: tbl-regression-fixed-lod-fb-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-FluBlok-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -908,28 +911,28 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 ```
 
 ```{r}
-#| label: tbl-regression-FA-bvic-fixed-lod
+#| label: tbl-regression-fixed-lod-fa-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regression-fixed-lod-subtype-FLUAD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
   fit_flextable_to_page()
 ```
 
-### FluVac-only analysis
+## FluVac-only analysis
 
-To evaluate the influence of combining data from the FluVac cohort and URIV clinical trial, we repeated the overall and subtype-specific regression analyses using only FluVac observations. The same eligibility criteria and multiple-imputation procedure were applied, with study omitted as a covariate and other covariates included according to their estimability. Estimates and confidence intervals were very similar to those from the combined analyses, suggesting that inclusion of URIV observations did not materially influence the observed associations. The corresponding regression figures (@fig-reg-fluvac-overall and @fig-reg-fluvac-subtype) and full coefficient estimates (@tbl-regression-FZSD-fluvac-overall - @tbl-regression-FA-bvic-fluvac) are provided below.
+To evaluate the influence of combining data from the FluVac cohort and URIV clinical trial, we repeated the overall and subtype-specific regression analyses using only FluVac observations. The same eligibility criteria and multiple-imputation procedure were applied, with study omitted as a covariate and other covariates included according to their estimability. Estimates and confidence intervals were very similar to those from the combined analyses, suggesting that inclusion of URIV observations did not materially influence the observed associations. The corresponding regression figures (@fig-regression-fluvac-overall and @fig-regression-fluvac-subtype) and full coefficient estimates (@tbl-regression-fluvac-fzsd-overall - @tbl-regression-fluvac-fa-bvic) are provided below.
 
-#### Overall
+### Overall
 
 ```{r}
-#| label: fig-reg-fluvac-overall
+#| label: fig-regression-fluvac-overall
 knitr::include_graphics(
 	here::here("results/figures/regression/sensitivity/fluvac-only/plot-regression-fluvac-overall.png")
 )
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-fluvac-overall
+#| label: tbl-regression-fluvac-fzsd-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/regression-fluvac-overall-Fluzone-SD.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -937,7 +940,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/re
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-fluvac-overall
+#| label: tbl-regression-fluvac-fzhd-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/regression-fluvac-overall-Fluzone-HD.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -945,7 +948,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/re
 ```
 
 ```{r}
-#| label: tbl-regression-FM-fluvac-overall
+#| label: tbl-regression-fluvac-fm-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/regression-fluvac-overall-FluMist.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -953,7 +956,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/re
 ```
 
 ```{r}
-#| label: tbl-regression-FV-fluvac-overall
+#| label: tbl-regression-fluvac-fv-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/regression-fluvac-overall-Flucelvax.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -961,7 +964,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/re
 ```
 
 ```{r}
-#| label: tbl-regression-FB-fluvac-overall
+#| label: tbl-regression-fluvac-fb-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/regression-fluvac-overall-FluBlok.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -969,24 +972,24 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/re
 ```
 
 ```{r}
-#| label: tbl-regression-FA-fluvac-overall
+#| label: tbl-regression-fluvac-fa-overall
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/overall/regression-fluvac-overall-FLUAD.rds")) |>
   fontsize(size = 10, part = "all") |>
   fit_flextable_to_page()
 ```
 
-#### Subtype-specific
+### Subtype-specific
 
 ```{r}
-#| label: fig-reg-fluvac-subtype
+#| label: fig-regression-fluvac-subtype
 knitr::include_graphics(
 	here::here("results/figures/regression/sensitivity/fluvac-only/plot-regression-fluvac-subtype.png")
 )
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-H1N1-fluvac
+#| label: tbl-regression-fluvac-fzsd-h1n1
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Fluzone-SD-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -994,7 +997,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-H1N1-fluvac
+#| label: tbl-regression-fluvac-fzhd-h1n1
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Fluzone-HD-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1002,7 +1005,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FB-H1N1-fluvac
+#| label: tbl-regression-fluvac-fb-h1n1
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-FluBlok-H1N1.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1010,7 +1013,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-H3N2-fluvac
+#| label: tbl-regression-fluvac-fzsd-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Fluzone-SD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1018,7 +1021,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-H3N2-fluvac
+#| label: tbl-regression-fluvac-fzhd-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Fluzone-HD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1026,7 +1029,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FM-H3N2-fluvac
+#| label: tbl-regression-fluvac-fm-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-FluMist-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1034,7 +1037,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FV-H3N2-fluvac
+#| label: tbl-regression-fluvac-fv-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Flucelvax-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1042,7 +1045,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FB-H3N2-fluvac
+#| label: tbl-regression-fluvac-fb-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-FluBlok-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1050,7 +1053,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FA-H3N2-fluvac
+#| label: tbl-regression-fluvac-fa-h3n2
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-FLUAD-H3N2.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1058,7 +1061,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-byam-fluvac
+#| label: tbl-regression-fluvac-fzsd-byam
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Fluzone-SD-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1066,7 +1069,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-byam-fluvac
+#| label: tbl-regression-fluvac-fzhd-byam
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Fluzone-HD-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1074,7 +1077,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FM-byam-fluvac
+#| label: tbl-regression-fluvac-fm-byam
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-FluMist-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1082,7 +1085,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FV-byam-fluvac
+#| label: tbl-regression-fluvac-fv-byam
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Flucelvax-B-Yamagata.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1090,7 +1093,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FZSD-bvic-fluvac
+#| label: tbl-regression-fluvac-fzsd-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Fluzone-SD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1098,7 +1101,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FZHD-bvic-fluvac
+#| label: tbl-regression-fluvac-fzhd-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Fluzone-HD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1106,7 +1109,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FM-bvic-fluvac
+#| label: tbl-regression-fluvac-fm-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-FluMist-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1114,7 +1117,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FV-bvic-fluvac
+#| label: tbl-regression-fluvac-fv-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-Flucelvax-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1122,7 +1125,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FB-bvic-fluvac
+#| label: tbl-regression-fluvac-fb-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-FluBlok-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
@@ -1130,7 +1133,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/re
 ```
 
 ```{r}
-#| label: tbl-regression-FA-bvic-fluvac
+#| label: tbl-regression-fluvac-fa-bvic
 
 readRDS(here::here("results/tables/regression/sensitivity/fluvac-only/subtype/regression-fluvac-subtype-FLUAD-B-Victoria.rds")) |>
   fontsize(size = 10, part = "all") |>
