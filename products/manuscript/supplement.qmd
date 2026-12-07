@@ -4,7 +4,7 @@ author: " "
 format: 
   docx:
     number-sections: true
-bibliography: ../../products/manuscript/john-immune-priming-supplement.bib
+bibliography: ../../products/manuscript/john-flu-prior-vaccine-response-supplement.bib
 csl: ../../products/manuscript/ieee.csl
 nocite: "@*"
 execute: 
@@ -41,7 +41,7 @@ fit_flextable_to_page <- function(tbl, page_width = 6.5){
 
 # Reproducibility Instructions
 
-Our data and code are archived on GitHub (https://github.com/ahgroup/john-flu-prior-vaccine-response-public) and Zenodo (**TODO**). To reproduce our results, first clone or download the GitHub repository. Once downloaded, open the `.Rproj` file in RStudio. We used the R package `targets` [@williammichaellandau2021] to organize the analysis pipeline, which can be executed in full by running `targets::tar_make()`. The pipeline manages data processing, statistical analyses, and generation of results and figures in a reproducible workflow. You can visualize the workflow using `targets::tar_visnetwork()` and run only select targets by passing a vector of target names to `tar_make()`, optionally using tidyselect helpers. Due to OS and file system differences, some targets may appear outdated even when up-to-date; this can be safely ignored. All code required to reproduce the reported analyses and figures is provided in the repository.
+Our data and code are archived on GitHub (https://github.com/ahgroup/john-flu-prior-vaccine-response-public) and Zenodo (**TODO**). To reproduce our results, first clone or download the GitHub repository. Once downloaded, open the `.Rproj` file in RStudio. We used the R package `targets` [@williammichaellandau2021] to organize the analysis pipeline, which can be executed in full by running `targets::tar_make()`. The pipeline manages data processing, statistical analyses, and generation of results and figures in a reproducible workflow. You can visualize the workflow using `targets::tar_visnetwork()` and run only select targets by passing a vector of target names to `tar_make()`, optionally using tidyselect helpers. All code required to reproduce the reported analyses and figures is provided in the repository.
 
 Once you have cloned our repository, follow these instructions to reproduce our results.
 
@@ -65,7 +65,7 @@ readRDS(here::here("results/tables/descriptive/vaccine-formulations.rds")) |>
   fit_flextable_to_page()
 ```
 
-The homologous egg-based HAI assay strains varied by influenza season. For each season, HAI assays were performed against the corresponding H1N1, H3N2, B-Yamagata, and B-Victoria vaccine strains used in the analysis (@tbl-homologous-strains).
+The HAI assay strains corresponded to the seasonal egg-based vaccine strains, except for H3N2 in the 2024-2025 season, for which only the cell-based vaccine strain was available. The assay strains are summarized in @tbl-homologous-strains.
 
 ```{r}
 #| label: tbl-homologous-strains
@@ -81,9 +81,11 @@ Vaccine sequences are presented as prior-season vaccine/current-season vaccine.
 
 Sequences with fewer than five observations were excluded from the analysis. These were Flucelvax/Fluzone-HD (n=1), FluBlok/Fluzone-HD (n=1), FluBlok/FluMist (n=4), FluMist/Flucelvax (n=1), FluMist/FluBlok (n=2), and Fluzone-SD/FLUAD (n=1).
 
-We additionally excluded vaccine-sequence-subtype strata in which more than 50% of the combined pre- and post-vaccination HAI titer measurements were left-censored. The excluded H1N1 strata were Flucelvax/Fluzone-SD (100%), FluBlok/Fluzone-SD (60%), FluMist/FluMist (69.4%), Fluzone-SD/Flucelvax (57.7%), FluBlok/Flucelvax (73.7%), and Fluzone-HD/FLUAD (85.3%).
+We additionally excluded vaccine-sequence-subtype strata in which more than 50% of the combined pre- and post-vaccination HAI titer measurements were left-censored. This criterion excluded H1N1 Flucelvax/Fluzone-SD (100%), FluBlok/Fluzone-SD (60%), FluMist/FluMist (69.4%), Fluzone-SD/Flucelvax (57.7%), FluBlok/Flucelvax (73.7%), and Fluzone-HD/FLUAD (85.3%).
 
-Following these exclusions, the H1N1 current-season FluMist and FLUAD groups each contained only one eligible prior-vaccine group (Fluzone-SD/FluMist and FLUAD/FLUAD, respectively) and were therefore excluded from the regression comparisons.
+Following these exclusions, the H1N1 current-season FluMist, Flucelvax, and FLUAD groups each contained only one eligible prior-vaccine group (Fluzone-SD/FluMist, Flucelvax/Flucelvax, and FLUAD/FLUAD, respectively). These strata were therefore excluded from the regression comparisons because comparisons across prior-season vaccine types could not be made.
+
+Additional exclusions arose from differences in vaccine strain composition across seasons. Fluzone-Intradermal did not contain a B-Victoria component during the relevant seasons, precluding B-Victoria comparisons involving prior Fluzone-Intradermal vaccination. Among current-season FluBlok recipients, B-Yamagata was not included in the vaccine during the seasons in which the Fluzone-SD/FluBlok and Flucelvax/FluBlok sequences were observed. Similarly, among current-season FLUAD recipients, B-Yamagata was not included in the vaccine during the seasons in which the Fluzone-HD/FLUAD sequence was observed. Only same-product sequences remained for B-Yamagata among FluBlok and FLUAD recipients, and both current-season vaccine-subtype strata were excluded from the regression analyses.
 
 ## Censoring and multiple imputation
 
@@ -920,7 +922,7 @@ readRDS(here::here("results/tables/regression/sensitivity/fixed-lod/subtype/regr
 
 ## FluVac-only analysis
 
-To evaluate the influence of combining data from the FluVac cohort and URIV clinical trial, we repeated the overall and subtype-specific regression analyses using only FluVac observations. The same eligibility criteria and multiple-imputation procedure were applied, with study omitted as a covariate and other covariates included according to their estimability. Estimates and confidence intervals were very similar to those from the combined analyses, suggesting that inclusion of URIV observations did not materially influence the observed associations. The corresponding regression figures (@fig-regression-fluvac-overall and @fig-regression-fluvac-subtype) and full coefficient estimates (@tbl-regression-fluvac-fzsd-overall - @tbl-regression-fluvac-fa-bvic) are provided below.
+To evaluate the influence of combining data from the FluVac cohort and URIV clinical trial, we repeated the overall and subtype-specific regression analyses using only FluVac observations. The eligibility and exclusion criteria applied to the pooled dataset were kept the same. The multiple-imputation procedure was repeated using the restricted dataset, and regression covariates were selected according to their variation and estimability within the corresponding models. Estimates and confidence intervals were very to those from the combined analyses, suggesting that inclusion of URIV observations did not materially influence the observed associations. The corresponding regression figures (@fig-regression-fluvac-overall and @fig-regression-fluvac-subtype) and full coefficient estimates (@tbl-regression-fluvac-fzsd-overall - @tbl-regression-fluvac-fa-bvic) are provided below.
 
 ### Overall
 
